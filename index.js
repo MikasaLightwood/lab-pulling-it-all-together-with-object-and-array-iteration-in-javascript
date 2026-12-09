@@ -114,3 +114,101 @@ function gameObject() {
         },
     };
 }
+function numPointsScored(playerName) {
+
+    const game = gameObject();
+
+    for (let team in game) {
+    let players = game[team].players;
+
+    for (let player in players) {
+    
+      if (player === playerName) {
+    return players[player].points;
+    }
+   }
+  }
+}
+
+function shoeSize(playerName) {
+    const game = gameObject();
+
+     for (let team in game) {
+    let players = game[team].players;
+
+    for (let player in players) {
+    
+      if (player === playerName) {
+    return players[player].shoe;
+    }
+   }
+  }
+}
+function teamColors(teamName) {
+    const game = gameObject();
+
+    for (let team in game) {
+
+        if (game[team].teamName === teamName) {
+            return game[team].colors;
+    }
+}
+}
+function teamNames() {
+    const game = gameObject();
+
+    let names = [];
+     for (let team in game) {
+        names.push(game[team].teamName);
+}
+    return names;
+}
+
+function playerNumbers(teamName) {
+    const game = gameObject();
+
+    let numbers = [];
+     for (let team in game) {
+        if (game[team].teamName === teamName) {
+
+            let players = game[team].players;
+
+            for (let player in players) {
+                numbers.push(players[player].number);
+            }
+        }
+    } 
+      return numbers;
+}
+function playerStats(playerName) {
+    const game = gameObject();
+
+    for (let team in game) {
+        let players = game[team].players;
+
+        for (let player in players) {
+            if (player === playerName) {
+                return players[player];
+            }
+        }
+    }
+}
+function bigShoeRebounds() {
+    const game = gameObject();
+
+    let biggestShoe = 0;
+    let rebounds = 0;
+
+    for (let team in game) {
+        let players = game[team].players;
+
+        for (let player in players) {
+            if (players[player].shoe > biggestShoe) {
+                biggestShoe = players[player].shoe;
+                rebounds = players[player].rebounds;
+            }
+        }
+    }
+
+    return rebounds;
+}
